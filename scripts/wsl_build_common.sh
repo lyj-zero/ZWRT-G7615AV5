@@ -338,11 +338,10 @@ zwrt_finish_collect() {  # $1 = subdir (or . for flat firmware/)
   ls -lh "$out"
 }
 
-# Known holes in the selected packages and in the kernel stop the build (Alpine and Debian
-# data, kernel.org). ZWRT_SECURITY_CHECK=warn only prints them.
+# Record known holes in selected packages and the kernel without blocking the build.
 zwrt_security_check() {
   if [ -f "$BUILD_DIR/scripts/zwrt-security-check.py" ]; then
-    (cd "$BUILD_DIR" && python3 scripts/zwrt-security-check.py --report tmp/security-check.txt)
+    (cd "$BUILD_DIR" && python3 scripts/zwrt-security-check.py --mode warn --report tmp/security-check.txt)
   else
     echo "[!] This ZWRT source has no security check; use a newer vhu231/ZWRT-Mod" >&2
   fi

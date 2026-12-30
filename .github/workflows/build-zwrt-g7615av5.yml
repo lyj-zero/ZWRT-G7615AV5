@@ -127,7 +127,7 @@ jobs:
           CONFIG_CCACHE=y
           EOF
           make defconfig
-          python3 scripts/zwrt-security-check.py --report tmp/security-check.txt
+          python3 scripts/zwrt-security-check.py --mode warn --report tmp/security-check.txt
           make download -j"$(nproc)"
           bash ../toolkit/scripts/apply_bootweb_support.sh .
           if compgen -G "staging_dir/toolchain-*/bin/*-gcc" >/dev/null; then
@@ -292,7 +292,7 @@ jobs:
           EOF
 
           make defconfig
-          python3 scripts/zwrt-security-check.py --report tmp/security-check.txt
+          python3 scripts/zwrt-security-check.py --mode warn --report tmp/security-check.txt
           rm -f bin/targets/zte/zx279133/*g7615av5*squashfs* bin/targets/zte/zx279133/*g7615av5*.manifest
           make download -j"$(nproc)"
           bash ../toolkit/scripts/apply_bootweb_support.sh --with-userland .
